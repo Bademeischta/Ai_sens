@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valorant Aim Trainer &amp; Sensitivity Finder</title>
+    <!-- Chart.js for analytics graphs (CDN, used by analytics.js when available) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ============ SIDEBAR ============ -->
+      <aside id="sidebar">
+        <div class="brand">
+          <span class="brand-mark">VAL</span>
+          <span class="brand-text">Aim Trainer</span>
+          <button id="sidebar-toggle" title="Collapse sidebar">&#9776;</button>
+        </div>
+
+        <nav class="nav-section">
+          <div class="nav-heading">Train</div>
+          <button class="nav-btn" data-view="scenario" data-scenario="static">Static Click</button>
+          <button class="nav-btn" data-view="scenario" data-scenario="tracking">Tracking</button>
+          <button class="nav-btn" data-view="scenario" data-scenario="flick">Flick</button>
+          <button class="nav-btn" data-view="scenario" data-scenario="micro">Micro-Adjust</button>
+          <button class="nav-btn" data-view="scenario" data-scenario="benchmark">Speed Benchmark</button>
+          <button class="nav-btn" data-view="scenario" data-scenario="duel">Duel Simulation</button>
+        </nav>
+
+        <nav class="nav-section">
+          <div class="nav-heading">Tune</div>
+          <button class="nav-btn" data-view="sensitivity">Sensitivity Finder</button>
+          <button class="nav-btn" data-view="crosshair">Crosshair</button>
+          <button class="nav-btn" data-view="analytics">Analytics</button>
+          <button class="nav-btn" data-view="settings">Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sens-readout">
+            <div><span class="muted">DPI</span> <b id="foot-dpi">800</b></div>
+            <div><span class="muted">Sens</span> <b id="foot-sens">0.35</b></div>
+            <div><span class="muted">cm/360</span> <b id="foot-cm">--</b></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN AREA ============ -->
+      <main id="main">
+        <!-- FPS counter -->
+        <div id="fps-counter" class="fps-counter hidden">0 FPS</div>
+
+        <!-- Canvas host (visible only during scenarios) -->
+        <div id="canvas-host" class="hidden">
+          <canvas id="game-canvas"></canvas>
+          <div id="hud" class="hud"></div>
+          <div id="lock-overlay" class="lock-overlay">
+            <div class="lock-card">
+              <h2 id="lock-title">Click to Start</h2>
+              <p id="lock-sub">Pointer lock will capture your mouse. Press <kbd>ESC</kbd> to exit.</p>
+              <div class="lock-meta" id="lock-meta"></div>
+            </div>
+          </div>
+          <div id="result-overlay" class="result-overlay hidden"></div>
+        </div>
+
+        <!-- Panel host (settings / sensitivity / crosshair / analytics) -->
+        <div id="panel-host" class="panel-host"></div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
