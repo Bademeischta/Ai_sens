@@ -311,6 +311,14 @@ canvas.addEventListener("mousedown", (e) => {
   }
 });
 
+lockOverlay.addEventListener("mousedown", (e) => {
+  unlockAudio();
+  if (e.target.closest("select")) return;
+  if (!document.pointerLockElement) {
+    game.requestLock();
+  }
+});
+
 document.addEventListener("pointerlockchange", () => {
   const locked = document.pointerLockElement === canvas;
   game.setLocked(locked);
